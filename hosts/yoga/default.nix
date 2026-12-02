@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.modules.nixos.host_yoga =
-    { lib, ... }:
+    { lib, pkgs, ... }:
     with lib;
     {
       #system = "x86_64-linux";
@@ -13,6 +13,17 @@
         user_deploy
       ];
       config = {
+        environment.systemPackages = with pkgs; [
+          qemu_kvm
+          OVMF
+          virt-manager
+          swtpm # only if testing TPM
+          virtiofsd # optional shared folders
+        ];
+
+        users.users.tyron.extraGroups = [ "libvirtd" ];
+        virtualisation.libvirtd.enable = true;
+
         networking.hostName = "yoga";
         deployment = {
           targetHost = "yoga.netbird.cloud";

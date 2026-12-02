@@ -24,6 +24,7 @@
         dev
       ];
       config = {
+
         # Deployment
         networking.hostName = "legion";
         deployment = {
